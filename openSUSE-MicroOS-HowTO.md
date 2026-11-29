@@ -303,7 +303,9 @@ sudo transactional-update pkg install \
   bash-completion \
   usbutils \
   kio-admin \
-  'libGLU1*'
+  'libGLU1*' \
+  unrar \
+  7zip
 ```
 
 After success, reboot before using newly installed host tools:
