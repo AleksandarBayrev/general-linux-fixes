@@ -61,7 +61,7 @@ Enter a transactional shell, bind-mount /home so your files are accessible, and 
     Run the NVIDIA driver .run installer directly from your ~/Downloads folder with TMPDIR redirected, --dkms, and the explicit --kernel-source-path flag (Replace <driver-version> with your actual filename, and add -m=kernel-open if you want the open-source kernel modules for Turing/RTX 20-series and newer), do not click rebuild initramfs, check dracut step below:
     Bash
 
-    TMPDIR=/var/tmp sh /home/$USER/Downloads/NVIDIA-Linux-x86_64-<driver-version>.run --dkms
+    TMPDIR=/var/tmp sh /home/$USER/Downloads/NVIDIA-Linux-x86_64-<driver-version>.run --dkms --compat32-libdir=/usr/lib
 
     Verify DKMS registered the module successfully:
     Bash
