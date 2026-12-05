@@ -37,15 +37,26 @@ Phase 3: Install NVIDIA Driver with DKMS
 
 Enter a transactional shell, bind-mount /home so your files are accessible, and run the installer using the redirected TMPDIR.
 
+    Find which partition is home located to:
+    Bash
+    mount --verbose | grep -i /home
+
+    Example result:
+    Bash
+
+    aleksandar@nitro5-ryzen7:~/GIT/general-linux-fixes> mount --verbose | grep -i /home
+    /dev/nvme0n1p1 on /home type ext4 (rw,relatime,data=ordered)
+
+
     Open the transactional shell:
     Bash
 
     sudo transactional-update shell
 
-    Bind-mount your /home partition inside the shell environment so your download files are accessible:
+    Mount your /home partition inside the shell environment so your download files are accessible:
     Bash
 
-    mount --bind /home /home
+    mount /dev/nvme0n1p1 /home
 
     Run the NVIDIA driver .run installer directly from your ~/Downloads folder with TMPDIR redirected, --dkms, and the explicit --kernel-source-path flag (Replace <driver-version> with your actual filename, and add -m=kernel-open if you want the open-source kernel modules for Turing/RTX 20-series and newer), do not click rebuild initramfs, check dracut step below:
     Bash
